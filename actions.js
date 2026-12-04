@@ -77,7 +77,7 @@ export function makeActions(S, X) {
       const num = dial + digits(f.phone).replace(/^0+/, "");
       if (!/^\d{8,15}$/.test(num)) throw new Error("Numéro invalide");
       if ((f.pw || "").length < 6) throw new Error("Mot de passe trop court (6 caractères minimum).");
-      const email = `${num}@sokoa.app`;
+      const email = `${num}@gmail.com`;
       if (su) {
         if (f.pw !== f.pw2) throw new Error("Les mots de passe ne correspondent pas.");
         const r = await api.signUp(email, f.pw, { full_name: (f.name || "").trim(), referral: (f.ref || "").trim().toUpperCase() });
